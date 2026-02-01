@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Horas Trabalhadas Online | Cálculo Exato (2025)</title>
+    <meta name="description"
+        content="Calculadora de Horas Trabalhadas gratuita e online. Calcule horas extras, adicional noturno (52m30s) e saldo de banco de horas com precisão CLT.">
+    <meta name="keywords"
+        content="calculadora de horas, horas trabalhadas, adicional noturno, hora extra, cálculo trabalhista, folha de ponto">
+    <link rel="canonical" href="https://pontocerto.app/"> <!-- Placeholder URL -->
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Calculadora de Horas Trabalhadas PontoCerto",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL"
+      },
+      "featureList": "Cálculo de Adicional Noturno, Compartilhamento WhatsApp, Banco de Horas"
+    }
+    </script>
+</head>
+
+<body>
+    <div class="background-mesh"></div>
+
+    <header class="app-header glass-panel">
+        <div class="container">
+            <div class="logo">
+                <i data-lucide="clock" class="logo-icon" aria-hidden="true"></i>
+                <span class="logo-text">Ponto<span class="highlight">Certo</span></span>
+            </div>
+            <nav class="nav-links" aria-label="Navegação Principal">
+                <button class="nav-btn active" data-target="daily">Diário</button>
+                <button class="nav-btn" data-target="weekly">Semanal</button>
+                <button class="nav-btn" data-target="monthly">Mensal</button>
+                <button class="nav-btn" data-target="overtime">Hora Extra</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <!-- Hero Section with Primary Tool -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="hero-text">
+                    <h1>Controle suas horas <br>com <span class="gradient-text">precisão absoluta</span></h1>
+                    <p class="subtitle">A única calculadora com lógica real de Adicional Noturno (52m30s) e
+                        compartilhamento para WhatsApp.</p>
+                </div>
+
+                <!-- DAILY CALCULATOR -->
+                <div class="calculator-card glass-panel tab-content active" id="daily">
+                    <div class="calc-header">
+                        <h2>Calculadora Diária</h2>
+                        <span class="badge">Gratis</span>
+                    </div>
+
+                    <div class="calc-grid" role="form" aria-label="Calculadora de Horas Diária">
+                        <div class="input-group">
+                            <label for="entry">Horário de Entrada</label>
+                            <input type="time" id="entry" class="time-input" required aria-required="true">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="lunch-start">Saída Almoço</label>
+                            <input type="time" id="lunch-start" class="time-input">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="lunch-end">Volta Almoço</label>
+                            <input type="time" id="lunch-end" class="time-input">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="exit">Horário de Saída</label>
+                            <input type="time" id="exit" class="time-input" required aria-required="true">
+                        </div>
+                    </div>
+
+                    <div class="calc-actions">
+                        <button id="calculate-btn" class="btn-primary">
+                            <i data-lucide="calculator" aria-hidden="true"></i> Calcular Horas
+                        </button>
+                    </div>
+
+                    <!-- Results Section (Hidden by default) -->
+                    <div id="result-container" class="result-container hidden" aria-live="polite">
+                        <div class="result-row">
+                            <span class="label">Total Trabalhado:</span>
+                            <span class="value huge" id="total-hours">--:--</span>
+                        </div>
+
+                        <div class="result-breakdown">
+                            <div class="breakdown-item">
+                                <span class="label">Diurno</span>
+                                <span class="val" id="day-hours">00:00</span>
+                            </div>
+                            <!-- Night Shift UX Improvement -->
+                            <div class="breakdown-item night-highlight" title="Horas noturnas (22h-05h) valem 52m30s">
+                                <span class="label">Noturno (52m30s) <i data-lucide="info"
+                                        class="info-icon-sm"></i></span>
+                                <span class="val" id="night-hours">00:00</span>
+                            </div>
+                        </div>
+
+                        <!-- Explanatory Note -->
+                        <div class="night-shift-explainer">
+                            <p class="explainer-text">
+                                <i data-lucide="moon" class="inline-icon"></i>
+                                <strong>Entenda o cálculo:</strong> Conforme a CLT, cada hora trabalhada entre 22:00 e
+                                05:00 equivale a <strong>52 minutos e 30 segundos</strong> relógio. Por isso, seu saldo
+                                total pode parecer maior que as horas relógio.
+                            </p>
+                        </div>
+
+                        <div class="share-actions">
+                            <button class="btn-secondary" id="share-whatsapp">
+                                <i data-lucide="share-2" aria-hidden="true"></i> Enviar no WhatsApp
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WEEKLY CALCULATOR -->
+                <div class="calculator-card glass-panel tab-content hidden" id="weekly">
+                    <div class="calc-header">
+                        <h2>Calculadora Semanal (44h)</h2>
+                        <span class="badge">Novo</span>
+                    </div>
+                    <div class="calc-grid-weekly" role="form" aria-label="Calculadora Semanal">
+                        <!-- Headers -->
+                        <div class="day-row header-row">
+                            <span class="day-label"></span>
+                            <span class="col-header">Entrada</span>
+                            <span class="col-header">Saída</span>
+                            <span class="col-header">Intervalo</span>
+                        </div>
+                        <!-- Monday -->
+                        <div class="day-row">
+                            <span class="day-label">Seg</span>
+                            <input type="time" class="time-input weekly-entry" placeholder="Entrada"
+                                aria-label="Entrada Segunda">
+                            <input type="time" class="time-input weekly-exit" placeholder="Saída"
+                                aria-label="Saída Segunda">
+                            <input type="number" class="time-input weekly-break" placeholder="Intervalo (min)"
+                                value="60" aria-label="Intervalo minutos Segunda">
+                        </div>
+                        <!-- Tuesday -->
+                        <div class="day-row">
+                            <span class="day-label">Ter</span>
+                            <input type="time" class="time-input weekly-entry" aria-label="Entrada Terça">
+                            <input type="time" class="time-input weekly-exit" aria-label="Saída Terça">
+                            <input type="number" class="time-input weekly-break" value="60"
+                                aria-label="Intervalo minutos Terça">
+                        </div>
+                        <!-- Wednesday -->
+                        <div class="day-row">
+                            <span class="day-label">Qua</span>
+                            <input type="time" class="time-input weekly-entry" aria-label="Entrada Quarta">
+                            <input type="time" class="time-input weekly-exit" aria-label="Saída Quarta">
+                            <input type="number" class="time-input weekly-break" value="60"
+                                aria-label="Intervalo minutos Quarta">
+                        </div>
+                        <!-- Thursday -->
+                        <div class="day-row">
+                            <span class="day-label">Qui</span>
+                            <input type="time" class="time-input weekly-entry" aria-label="Entrada Quinta">
+                            <input type="time" class="time-input weekly-exit" aria-label="Saída Quinta">
+                            <input type="number" class="time-input weekly-break" value="60"
+                                aria-label="Intervalo minutos Quinta">
+                        </div>
+                        <!-- Friday -->
+                        <div class="day-row">
+                            <span class="day-label">Sex</span>
+                            <input type="time" class="time-input weekly-entry" aria-label="Entrada Sexta">
+                            <input type="time" class="time-input weekly-exit" aria-label="Saída Sexta">
+                            <input type="number" class="time-input weekly-break" value="60"
+                                aria-label="Intervalo minutos Sexta">
+                        </div>
+                        <!-- Saturday -->
+                        <div class="day-row">
+                            <span class="day-label">Sáb</span>
+                            <input type="time" class="time-input weekly-entry" aria-label="Entrada Sábado">
+                            <input type="time" class="time-input weekly-exit" aria-label="Saída Sábado">
+                            <input type="number" class="time-input weekly-break" value="0"
+                                aria-label="Intervalo minutos Sábado">
+                        </div>
+                    </div>
+
+                    <div class="calc-actions">
+                        <button id="calculate-weekly-btn" class="btn-primary">
+                            <i data-lucide="calculator" aria-hidden="true"></i> Calcular Semana
+                        </button>
+                    </div>
+
+                    <div id="weekly-result-container" class="result-container hidden" aria-live="polite">
+                        <div class="result-row">
+                            <span class="label">Total Semanal:</span>
+                            <span class="value huge" id="weekly-total">--:--</span>
+                        </div>
+                        <div class="result-row">
+                            <span class="label">Saldo (vs 44h):</span>
+                            <span class="value" id="weekly-balance">--:--</span>
+                        </div>
+                        <div class="share-actions">
+                            <button class="btn-secondary" id="share-weekly-whatsapp">
+                                <i data-lucide="share-2" aria-hidden="true"></i> Enviar no WhatsApp
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MONTHLY CALCULATOR -->
+                <div class="calculator-card glass-panel tab-content hidden" id="monthly">
+                    <div class="calc-header">
+                        <h2>Folha de Ponto Mensal</h2>
+                        <span class="badge">PDF</span>
+                    </div>
+
+                    <!-- Month Controls -->
+                    <div class="month-controls">
+                        <div class="input-group">
+                            <label for="month-select">Mês</label>
+                            <select id="month-select" class="time-input">
+                                <option value="0">Janeiro</option>
+                                <option value="1">Fevereiro</option>
+                                <option value="2">Março</option>
+                                <option value="3">Abril</option>
+                                <option value="4">Maio</option>
+                                <option value="5">Junho</option>
+                                <option value="6">Julho</option>
+                                <option value="7">Agosto</option>
+                                <option value="8">Setembro</option>
+                                <option value="9">Outubro</option>
+                                <option value="10">Novembro</option>
+                                <option value="11">Dezembro</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="year-select">Ano</label>
+                            <select id="year-select" class="time-input">
+                                <option value="2024">2024</option>
+                                <option value="2025" selected>2025</option>
+                                <option value="2026">2026</option>
+                            </select>
+                        </div>
+                        <button id="generate-sheet-btn" class="btn-secondary" style="margin-top: 28px;">
+                            <i data-lucide="refresh-cw" aria-hidden="true"></i> Gerar
+                        </button>
+                    </div>
+
+                    <!-- Dynamic Grid Container -->
+                    <div id="monthly-grid-container" class="monthly-grid-container">
+                        <!-- Rows will be injected by JS -->
+                    </div>
+
+                    <div class="calc-actions hidden" id="monthly-actions">
+                        <button id="calculate-monthly-btn" class="btn-primary">
+                            <i data-lucide="calculator" aria-hidden="true"></i> Calcular Totais
+                        </button>
+                    </div>
+
+                    <div id="monthly-result-container" class="result-container hidden" aria-live="polite">
+                        <div class="result-breakdown">
+                            <div class="breakdown-item">
+                                <span class="label">Total Horas</span>
+                                <span class="val" id="monthly-total">00:00</span>
+                            </div>
+                            <div class="breakdown-item night-highlight">
+                                <span class="label">Total Noturno</span>
+                                <span class="val" id="monthly-night">00:00</span>
+                            </div>
+                        </div>
+
+                        <div class="share-actions">
+                            <button class="btn-pdf" id="export-pdf-btn">
+                                <i data-lucide="file-down" aria-hidden="true"></i> Baixar PDF
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Overtime Placeholder -->
+                <div class="calculator-card glass-panel tab-content hidden" id="overtime">
+                    <div class="empty-state">
+                        <i data-lucide="banknote" class="empty-icon"></i>
+                        <h3>Calculadora de Hora Extra</h3>
+                        <p>Em breve! Descubra exatamente quanto vale sua hora extra (50%, 100%, +20%).</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SEO Content Section -->
+        <section class="content-section">
+            <div class="container text-content">
+                <h2>Como funciona o cálculo de horas?</h2>
+                <p>Nossa calculadora segue rigorosamente as regras da CLT brasileira. Diferente de outras ferramentas,
+                    nós aplicamos automaticamente a redução da hora noturna (52 minutos e 30 segundos) para qualquer
+                    trabalho realizado entre 22:00 e 05:00.</p>
+
+                <div class="features-grid">
+                    <div class="feature-card glass-panel">
+                        <i data-lucide="moon" class="feature-icon" aria-hidden="true"></i>
+                        <h3>Adicional Noturno</h3>
+                        <p>Cálculo automático da hora reduzida e do acréscimo de 20% no valor.</p>
+                    </div>
+                    <div class="feature-card glass-panel">
+                        <i data-lucide="briefcase" class="feature-icon" aria-hidden="true"></i>
+                        <h3>100% CLT</h3>
+                        <p>Regras atualizadas para 2025, garantindo que seu saldo esteja correto.</p>
+                    </div>
+                    <div class="feature-card glass-panel">
+                        <i data-lucide="smartphone" class="feature-icon" aria-hidden="true"></i>
+                        <h3>Mobile First</h3>
+                        <p>Funciona perfeitamente no seu celular, sem instalar nada.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
