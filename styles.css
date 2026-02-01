@@ -215,6 +215,11 @@ body {
     margin-bottom: -4px;
 }
 
+.header-row .day-label {
+    /* Empty header cell should match day-label width */
+    visibility: hidden;
+}
+
 .col-header {
     font-size: 0.8rem;
     font-weight: 600;
