@@ -19,26 +19,63 @@ document.addEventListener('DOMContentLoaded', () => {
     const NIGHT_END = 5 * 60;    // 300
     const NIGHT_FACTOR = 60 / 52.5; // ~1.1428
 
-    // Navigation Logic
+    // Navigation Logic with Keyboard Support
     const navButtons = document.querySelectorAll('.nav-btn');
     const tabContents = document.querySelectorAll('.tab-content');
 
-    navButtons.forEach(btn => {
+    function switchTab(targetId, clickedButton) {
+        // Update buttons
+        navButtons.forEach((b, index) => {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+            b.setAttribute('tabindex', '-1');
+        });
+        clickedButton.classList.add('active');
+        clickedButton.setAttribute('aria-selected', 'true');
+        clickedButton.setAttribute('tabindex', '0');
+
+        // Update tabs
+        tabContents.forEach(content => {
+            if (content.id === targetId) {
+                content.classList.remove('hidden');
+                content.setAttribute('aria-hidden', 'false');
+            } else {
+                content.classList.add('hidden');
+                content.setAttribute('aria-hidden', 'true');
+            }
+        });
+    }
+
+    navButtons.forEach((btn, index) => {
+        // Click handler
         btn.addEventListener('click', () => {
             const targetId = btn.getAttribute('data-target');
+            switchTab(targetId, btn);
+        });
 
-            // Update buttons
-            navButtons.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
+        // Keyboard navigation
+        btn.addEventListener('keydown', (e) => {
+            let targetIndex = index;
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                e.preventDefault();
+                targetIndex = (index + 1) % navButtons.length;
+            } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                targetIndex = (index - 1 + navButtons.length) % navButtons.length;
+            } else if (e.key === 'Home') {
+                e.preventDefault();
+                targetIndex = 0;
+            } else if (e.key === 'End') {
+                e.preventDefault();
+                targetIndex = navButtons.length - 1;
+            } else {
+                return; // Not a navigation key
+            }
 
-            // Update tabs
-            tabContents.forEach(content => {
-                if (content.id === targetId) {
-                    content.classList.remove('hidden');
-                } else {
-                    content.classList.add('hidden');
-                }
-            });
+            const targetBtn = navButtons[targetIndex];
+            const targetId = targetBtn.getAttribute('data-target');
+            switchTab(targetId, targetBtn);
+            targetBtn.focus();
         });
     });
 
@@ -217,6 +254,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     exportPdfBtn.addEventListener('click', () => {
+        if (!window.jspdf) {
+            alert('Biblioteca PDF não carregada. Por favor, recarregue a página.');
+            return;
+        }
         const { jsPDF } = window.jspdf;
         const doc = new jsPDF();
 
@@ -367,6 +408,18 @@ document.addEventListener('DOMContentLoaded', () => {
         const night = nightDisplay.innerText;
 
         const text = `📅 *Meu Ponto Hoje*\n\n✅ *Total:* ${total}\n☀️ *Diurno:* ${day}\n🌙 *Noturno:* ${night} (com redução)\n\nCalculado via PontoCerto 🚀`;
+
+        const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
+        window.open(url, '_blank');
+    });
+
+    // Weekly WhatsApp Share
+    const shareWeeklyBtn = document.getElementById('share-weekly-whatsapp');
+    shareWeeklyBtn.addEventListener('click', () => {
+        const total = weeklyTotalDisplay.innerText;
+        const balance = weeklyBalanceDisplay.innerText;
+
+        const text = `📅 *Minha Semana de Trabalho*\n\n✅ *Total Semanal:* ${total}\n📊 *Saldo (vs 44h):* ${balance}\n\nCalculado via PontoCerto 🚀`;
 
         const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
         window.open(url, '_blank');

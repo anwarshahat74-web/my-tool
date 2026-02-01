@@ -14,10 +14,14 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- PDF Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
 
     <!-- Styles -->
     <link rel="stylesheet" href="styles.css">
@@ -49,11 +53,11 @@
                 <i data-lucide="clock" class="logo-icon" aria-hidden="true"></i>
                 <span class="logo-text">Ponto<span class="highlight">Certo</span></span>
             </div>
-            <nav class="nav-links" aria-label="Navegação Principal">
-                <button class="nav-btn active" data-target="daily">Diário</button>
-                <button class="nav-btn" data-target="weekly">Semanal</button>
-                <button class="nav-btn" data-target="monthly">Mensal</button>
-                <button class="nav-btn" data-target="overtime">Hora Extra</button>
+            <nav class="nav-links" role="tablist" aria-label="Navegação Principal">
+                <button class="nav-btn active" id="daily-tab" role="tab" aria-selected="true" aria-controls="daily" data-target="daily" tabindex="0">Diário</button>
+                <button class="nav-btn" id="weekly-tab" role="tab" aria-selected="false" aria-controls="weekly" data-target="weekly" tabindex="-1">Semanal</button>
+                <button class="nav-btn" id="monthly-tab" role="tab" aria-selected="false" aria-controls="monthly" data-target="monthly" tabindex="-1">Mensal</button>
+                <button class="nav-btn" id="overtime-tab" role="tab" aria-selected="false" aria-controls="overtime" data-target="overtime" tabindex="-1">Hora Extra</button>
             </nav>
         </div>
     </header>
@@ -69,7 +73,7 @@
                 </div>
 
                 <!-- DAILY CALCULATOR -->
-                <div class="calculator-card glass-panel tab-content active" id="daily">
+                <div class="calculator-card glass-panel tab-content active" id="daily" role="tabpanel" aria-labelledby="daily-tab" aria-hidden="false">
                     <div class="calc-header">
                         <h2>Calculadora Diária</h2>
                         <span class="badge">Gratis</span>
@@ -142,7 +146,7 @@
                 </div>
 
                 <!-- WEEKLY CALCULATOR -->
-                <div class="calculator-card glass-panel tab-content hidden" id="weekly">
+                <div class="calculator-card glass-panel tab-content hidden" id="weekly" role="tabpanel" aria-labelledby="weekly-tab" aria-hidden="true">
                     <div class="calc-header">
                         <h2>Calculadora Semanal (44h)</h2>
                         <span class="badge">Novo</span>
@@ -231,7 +235,7 @@
                 </div>
 
                 <!-- MONTHLY CALCULATOR -->
-                <div class="calculator-card glass-panel tab-content hidden" id="monthly">
+                <div class="calculator-card glass-panel tab-content hidden" id="monthly" role="tabpanel" aria-labelledby="monthly-tab" aria-hidden="true">
                     <div class="calc-header">
                         <h2>Folha de Ponto Mensal</h2>
                         <span class="badge">PDF</span>
@@ -301,7 +305,7 @@
                 </div>
 
                 <!-- Overtime Placeholder -->
-                <div class="calculator-card glass-panel tab-content hidden" id="overtime">
+                <div class="calculator-card glass-panel tab-content hidden" id="overtime" role="tabpanel" aria-labelledby="overtime-tab" aria-hidden="true">
                     <div class="empty-state">
                         <i data-lucide="banknote" class="empty-icon"></i>
                         <h3>Calculadora de Hora Extra</h3>
